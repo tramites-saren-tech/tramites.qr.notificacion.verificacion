@@ -25,42 +25,72 @@ header p{margin:0;font-size:.75rem}
 .campos p{margin:0;background:var(--fondo);border:1px solid var(--linea);border-radius:4px;padding:7px 14px;color:var(--suave);overflow-wrap:anywhere}
 .texto{text-align:justify;hyphens:auto}
 .firma{margin-top:56px}
-.boton{display:block;width:fit-content;margin:40px auto 0;background:var(--oscuro);color:#fff;text-decoration:none;font-weight:700;padding:12px 28px;border-radius:5px}
+.boton {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 40px auto 0;
+    background: var(--oscuro);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .92rem;
+    padding: 9px 22px;
+    border-radius: 5px;
+}
+.boton {
+    width: auto;
+    max-width: 100%;
+    padding: 8px 15px;
+    font-size: .82rem;
+}
 .boton:hover,.boton:focus-visible{background:var(--acento)}
 footer{text-align:center;font-size:.85rem;color:var(--suave);margin-top:16px}
-/* ADAPTACIÓN RESPONSIVE: tabletas y pantallas medianas */
+/* ADAPTACIÓN: conserva las mismas tres columnas de PC en todos los dispositivos.
+   Los campos .ancho siguen ocupando toda la fila. */
 @media (max-width: 760px){
-  .campos div{grid-column:span 3}
+  body{padding:8px}
+  .aviso{margin-bottom:16px;padding:10px}
+  main{padding:16px 14px 28px}
+  .campos{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .campos div{grid-column:span 2}
   .campos .ancho{grid-column:span 6}
-  .aviso{line-height:1.4}
+  .campos b{font-size:.82rem;line-height:1.2}
+  .campos p{font-size:.82rem;line-height:1.3;padding:7px 6px}
+  .texto{font-size:.9rem;line-height:1.45}
+  .firma{margin-top:32px}
+  .boton{margin-top:28px}
 }
 
-/* ADAPTACIÓN RESPONSIVE: smartphones Android y iPhone */
+/* Ajustes adicionales para teléfonos: compacta espacios y tipografía,
+   pero NO apila los campos ni cambia su orden. */
 @media (max-width: 480px){
-  body{padding:10px}
-  .aviso{padding:12px 10px;margin-bottom:18px;font-size:.95rem}
-  main{padding:18px 14px 26px;border-radius:5px}
-  .logo{width:76px;height:76px}
-  h1{font-size:clamp(1.15rem,6vw,1.45rem)}
-  header p{font-size:.8rem}
-  .meta{align-items:flex-start;gap:8px;margin:20px 0;font-size:.92rem}
-  .meta span{text-align:right;white-space:nowrap}
-  .campos{grid-template-columns:minmax(0,1fr);gap:12px}
-  .campos div,.campos .ancho{grid-column:1/-1}
-  .campos b{margin-bottom:4px}
-  .campos p{padding:8px 10px}
-  .texto{text-align:left}
-  .firma{margin-top:36px}
-  .boton{width:100%;margin-top:30px;padding:12px 16px}
-  footer{font-size:.8rem;padding:0 6px}
+  body{padding:5px;font-size:14px;line-height:1.45}
+  .aviso{font-size:.82rem;line-height:1.3;margin-bottom:10px;padding:9px 8px}
+  main{padding:12px 10px 22px;border-radius:4px}
+  .logo{width:64px;height:64px}
+  h1{font-size:1.2rem;line-height:1.15}
+  header p{font-size:.7rem}
+  .meta{gap:6px;margin:16px 0;font-size:.78rem;line-height:1.25}
+  .meta span{font-size:.78rem}
+  .campos{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px}
+  .campos div{grid-column:span 2;min-width:0}
+  .campos .ancho{grid-column:span 6}
+  .campos b{font-size:.72rem;line-height:1.15;margin-bottom:4px}
+  .campos p{font-size:.74rem;line-height:1.2;padding:7px 5px;overflow-wrap:anywhere}
+  .texto{font-size:.82rem;line-height:1.4;text-align:justify}
+  .firma{margin-top:26px}
+  .boton{width:auto;max-width:100%;padding:8px 15px;font-size:.82rem}
+  footer{font-size:.72rem;padding:0 4px}
 }
 
-/* Evita desbordamientos en móviles muy estrechos */
+/* En pantallas muy estrechas se mantienen las tres columnas. */
 @media (max-width: 340px){
-  body{padding:7px}
-  main{padding-left:11px;padding-right:11px}
-  .meta{font-size:.84rem}
-  .meta span{white-space:normal}
+  main{padding-left:7px;padding-right:7px}
+  .campos{gap:7px 4px}
+  .campos b{font-size:.66rem}
+  .campos p{font-size:.68rem;padding:6px 3px}
 }
 </style>
 </head>
