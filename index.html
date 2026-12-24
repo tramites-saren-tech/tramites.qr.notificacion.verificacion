@@ -84,7 +84,19 @@ footer{text-align:center;font-size:.85rem;color:var(--suave);margin-top:16px}
   .boton{width:auto;max-width:100%;padding:8px 15px;font-size:.82rem}
   footer{font-size:.72rem;padding:0 4px}
 }
-
+ main > p{
+    font-size:clamp(12px,3.2vw,14px);
+    line-height:1.38;
+    margin-top:12px;
+    margin-bottom:12px;
+  }
+  .texto{
+    font-size:clamp(12px,3.2vw,14px);
+    line-height:1.38;
+    text-align:justify;
+    text-justify:inter-word;
+    overflow-wrap:break-word;
+  }
 /* En pantallas muy estrechas se mantienen las tres columnas. */
 @media (max-width: 340px){
   main{padding-left:7px;padding-right:7px}
